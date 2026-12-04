@@ -1,0 +1,48 @@
+{
+  "documents": [
+    {
+      "document_name": "TNCDBR_2019.pdf",
+      "page_count": 252,
+      "pages_processed": 252,
+      "pages_with_text": 234,
+      "pages_with_low_text": 14,
+      "pages_with_no_text": 4,
+      "tables_detected": 86,
+      "extraction_errors": [],
+      "total_extracted_characters": 507409
+    },
+    {
+      "document_name": "Tamil_Nadu_Town_and_Country_Planning_Act_1971.pdf",
+      "page_count": 87,
+      "pages_processed": 87,
+      "pages_with_text": 87,
+      "pages_with_low_text": 0,
+      "pages_with_no_text": 0,
+      "tables_detected": 2,
+      "extraction_errors": [],
+      "total_extracted_characters": 199058
+    },
+    {
+      "document_name": "Tamil_Nadu_Urban_Local_Bodies_Act_1998.pdf",
+      "page_count": 140,
+      "pages_processed": 140,
+      "pages_with_text": 140,
+      "pages_with_low_text": 0,
+      "pages_with_no_text": 0,
+      "tables_detected": 7,
+      "extraction_errors": [],
+      "total_extracted_characters": 335555
+    },
+    {
+      "document_name": "Tamil_Nadu_Urban_Local_Bodies_Rules_2023.pdf",
+      "page_count": 392,
+      "pages_processed": 392,
+      "pages_with_text": 392,
+      "pages_with_low_text": 0,
+      "pages_with_no_text": 0,
+      "tables_detected": 318,
+      "extraction_errors": [],
+      "total_extracted_characters": 993573
+    }
+  ]
+}

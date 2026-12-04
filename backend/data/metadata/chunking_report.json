@@ -1,0 +1,73 @@
+{
+  "documents": [
+    {
+      "document_name": "Tamil_Nadu_Town_and_Country_Planning_Act_1971.json",
+      "total_chunks": 145,
+      "content_type_counts": {
+        "text": 1,
+        "section": 139,
+        "chapter": 1,
+        "schedule": 2,
+        "table": 2
+      },
+      "minimum_chunk_characters": 21,
+      "maximum_chunk_characters": 4889,
+      "average_chunk_characters": 1361.6620689655172,
+      "oversized_chunks": 0,
+      "possible_empty_chunks": 0,
+      "possible_duplicate_chunks": 0
+    },
+    {
+      "document_name": "Tamil_Nadu_Urban_Local_Bodies_Act_1998.json",
+      "total_chunks": 301,
+      "content_type_counts": {
+        "text": 1,
+        "chapter": 17,
+        "section": 276,
+        "table": 7
+      },
+      "minimum_chunk_characters": 11,
+      "maximum_chunk_characters": 5083,
+      "average_chunk_characters": 1159.2691029900332,
+      "oversized_chunks": 2,
+      "possible_empty_chunks": 0,
+      "possible_duplicate_chunks": 0
+    },
+    {
+      "document_name": "Tamil_Nadu_Urban_Local_Bodies_Rules_2023.json",
+      "total_chunks": 1455,
+      "content_type_counts": {
+        "text": 1,
+        "chapter": 3,
+        "rule": 36,
+        "table": 318,
+        "part": 4,
+        "form": 1073,
+        "schedule": 20
+      },
+      "minimum_chunk_characters": 6,
+      "maximum_chunk_characters": 12922,
+      "average_chunk_characters": 882.192439862543,
+      "oversized_chunks": 7,
+      "possible_empty_chunks": 0,
+      "possible_duplicate_chunks": 0
+    },
+    {
+      "document_name": "TNCDBR_2019.json",
+      "total_chunks": 373,
+      "content_type_counts": {
+        "text": 1,
+        "part": 8,
+        "table": 86,
+        "form": 186,
+        "schedule": 92
+      },
+      "minimum_chunk_characters": 2,
+      "maximum_chunk_characters": 11087,
+      "average_chunk_characters": 1557.479892761394,
+      "oversized_chunks": 16,
+      "possible_empty_chunks": 0,
+      "possible_duplicate_chunks": 0
+    }
+  ]
+}

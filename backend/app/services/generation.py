@@ -1,16 +1,8 @@
 import os
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 from typing import Dict, Any, List
-from backend.app.services.retrieval import retrieve_chunks
-
-def get_gemini_model():
-    api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key:
-        raise ValueError("GEMINI_API_KEY environment variable is not set")
-    genai.configure(api_key=api_key)
-    # Use GEMINI_MODEL from env, defaulting to gemini-2.5-flash
-    model_name = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    return genai.GenerativeModel(model_name)
+from app.services.retrieval import retrieve_chunks
 
 SYSTEM_PROMPT = """You are the official-source-grounded assistant for Kovai CivicGuide.
 
@@ -30,10 +22,17 @@ When explaining a requirement, preserve the meaning of the original regulation.
 Distinguish clearly between what the source explicitly states and what cannot be determined from the supplied sources.
 """
 
+
+def get_gemini_client() -> genai.Client:
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY environment variable is not set")
+    return genai.Client(api_key=api_key)
+
+
 def build_context(chunks: List[Dict[str, Any]]) -> str:
     context_parts = []
     for idx, chunk in enumerate(chunks, 1):
-        # Extract basic info
         doc_title = chunk.get("document_title", "Unknown Document")
         c_type = chunk.get("content_type", "N/A")
         rule = chunk.get("rule") or chunk.get("section") or chunk.get("form") or chunk.get("part") or "N/A"
@@ -41,7 +40,7 @@ def build_context(chunks: List[Dict[str, Any]]) -> str:
         url = chunk.get("source_url", "N/A")
         ctx = chunk.get("context", "N/A")
         text = chunk.get("text", "")
-        
+
         part = f"SOURCE {idx}\n"
         part += f"Document: {doc_title}\n"
         part += f"Content Type: {c_type}\n"
@@ -51,8 +50,9 @@ def build_context(chunks: List[Dict[str, Any]]) -> str:
         part += f"Context: {ctx}\n"
         part += f"Text:\n{text}\n"
         context_parts.append(part)
-        
+
     return "\n".join(context_parts)
+
 
 def answer_query(query: str, top_k: int = 5) -> Dict[str, Any]:
     if not query or not query.strip():
@@ -63,8 +63,8 @@ def answer_query(query: str, top_k: int = 5) -> Dict[str, Any]:
             "citations": [],
             "retrieved_count": 0
         }
-        
-    # 1 & 2 & 3. Retrieve top-k chunks
+
+    # Step 1: Retrieve top-k chunks from Qdrant
     try:
         retrieved_chunks = retrieve_chunks(query, top_k=top_k)
     except Exception as e:
@@ -75,7 +75,7 @@ def answer_query(query: str, top_k: int = 5) -> Dict[str, Any]:
             "citations": [],
             "retrieved_count": 0
         }
-        
+
     if not retrieved_chunks:
         return {
             "query": query,
@@ -84,14 +84,14 @@ def answer_query(query: str, top_k: int = 5) -> Dict[str, Any]:
             "citations": [],
             "retrieved_count": 0
         }
-        
-    # 4. Build context
+
+    # Step 2: Build context string from retrieved chunks
     context_str = build_context(retrieved_chunks)
-    
-    # 5. Build prompt
+
+    # Step 3: Compose full prompt
     prompt = f"{SYSTEM_PROMPT}\n\nUSER QUESTION:\n{query}\n\nOFFICIAL SOURCE CONTEXT:\n{context_str}"
-    
-    # 6. Call Gemini
+
+    # Step 4: Collect source metadata
     sources_info = []
     for chunk in retrieved_chunks:
         sources_info.append({
@@ -107,16 +107,26 @@ def answer_query(query: str, top_k: int = 5) -> Dict[str, Any]:
             "score": chunk.get("score")
         })
 
+    # Step 5: Call Gemini via new google.genai SDK
+    model_name = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
     try:
-        model = get_gemini_model()
-        response = model.generate_content(prompt)
+        client = get_gemini_client()
+        response = client.models.generate_content(
+            model=model_name,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                # Strictly no Google Search grounding — answer only from supplied context
+                temperature=0.2,
+            ),
+        )
         answer = response.text
     except Exception as e:
-        answer = f"Gemini API generation failed: {str(e)}"
-        
-    from backend.app.services.citation import generate_citations
+        answer = f"Answer generation is temporarily unavailable ({str(e)}). The retrieved official sources are shown below."
+
+    # Step 6: Build citations from source metadata
+    from app.services.citation import generate_citations
     citations = generate_citations(sources_info)
-        
+
     return {
         "query": query,
         "answer": answer.strip(),

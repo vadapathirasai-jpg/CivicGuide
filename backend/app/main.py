@@ -3,9 +3,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import os
 
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "../../.env"))
+load_dotenv()  # searches .env upward from cwd automatically
 
-from backend.app.api.routes.query import router as query_router
+from app.api.routes.query import router as query_router
 
 app = FastAPI(
     title="Kovai CivicGuide API",

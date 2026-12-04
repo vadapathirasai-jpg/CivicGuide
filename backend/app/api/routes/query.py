@@ -1,7 +1,7 @@
 from fastapi import APIRouter
-from backend.app.schemas.query import QueryRequest
-from backend.app.schemas.response import QueryResponse
-from backend.app.services.generation import answer_query
+from app.schemas.query import QueryRequest
+from app.schemas.response import QueryResponse
+from app.services.generation import answer_query
 
 router = APIRouter()
 

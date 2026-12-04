@@ -1,0 +1,80 @@
+[
+  {
+    "title": "Tamil Nadu Combined Development and Building Rules, 2019",
+    "organization": "Government of Tamil Nadu",
+    "scope": "Tamil Nadu",
+    "category": "TNCDBR",
+    "document_type": "PDF",
+    "source_url": "https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/06/TN_combined_development_building_rules_2019.pdf",
+    "local_path": "backend/data/raw/01_TAMIL_NADU/TNCDBR/TNCDBR_2019.pdf",
+    "publication_date": null,
+    "last_updated": null,
+    "retrieved_date": "2026-09-25",
+    "status": "verified_official"
+  },
+  {
+    "title": "Tamil Nadu Town and Country Planning Act, 1971",
+    "organization": "Government of Tamil Nadu",
+    "scope": "Tamil Nadu",
+    "category": "LAWS",
+    "document_type": "PDF",
+    "source_url": "https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/03/tamilnadu_town_country_planning_act_1971.pdf",
+    "local_path": "backend/data/raw/01_TAMIL_NADU/LAWS/Tamil_Nadu_Town_and_Country_Planning_Act_1971.pdf",
+    "publication_date": null,
+    "last_updated": null,
+    "retrieved_date": "2026-09-25",
+    "status": "verified_official"
+  },
+  {
+    "title": "Tamil Nadu Urban Local Bodies Act, 1998",
+    "organization": "Government of Tamil Nadu",
+    "scope": "Tamil Nadu",
+    "category": "LAWS",
+    "document_type": "PDF",
+    "source_url": "https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/Act-2023.pdf",
+    "local_path": "backend/data/raw/01_TAMIL_NADU/LAWS/Tamil_Nadu_Urban_Local_Bodies_Act_1998.pdf",
+    "publication_date": null,
+    "last_updated": null,
+    "retrieved_date": "2026-09-25",
+    "status": "verified_official"
+  },
+  {
+    "title": "Tamil Nadu Urban Local Bodies Rules, 2023",
+    "organization": "Government of Tamil Nadu",
+    "scope": "Tamil Nadu",
+    "category": "LAWS",
+    "document_type": "PDF",
+    "source_url": "https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/Rules-2023.pdf",
+    "local_path": "backend/data/raw/01_TAMIL_NADU/LAWS/Tamil_Nadu_Urban_Local_Bodies_Rules_2023.pdf",
+    "publication_date": null,
+    "last_updated": null,
+    "retrieved_date": "2026-09-25",
+    "status": "verified_official"
+  },
+  {
+    "title": "CCMC Building Checklist & Mandatory Documents",
+    "organization": "Coimbatore City Municipal Corporation",
+    "scope": "Coimbatore",
+    "category": "BUILDING_CHECKLIST",
+    "document_type": "HTML",
+    "source_url": "https://www.ccmc.gov.in/",
+    "local_path": null,
+    "publication_date": null,
+    "last_updated": null,
+    "retrieved_date": "2026-09-25",
+    "status": "needs_manual_review"
+  },
+  {
+    "title": "CCMC Town Planning Annexures & Fee Schedule",
+    "organization": "Coimbatore City Municipal Corporation",
+    "scope": "Coimbatore",
+    "category": "FEE_SCHEDULE",
+    "document_type": "HTML",
+    "source_url": "https://www.ccmc.gov.in/",
+    "local_path": null,
+    "publication_date": null,
+    "last_updated": null,
+    "retrieved_date": "2026-09-25",
+    "status": "needs_manual_review"
+  }
+]

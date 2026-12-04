@@ -1,0 +1,15 @@
+{
+  "total_chunks": 4348,
+  "total_embeddings": 4348,
+  "embedding_failures": 0,
+  "embedding_dimension": 384,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "max_token_length": 256,
+  "chunks_above_256_tokens": 0,
+  "documents_processed": 4,
+  "duplicate_chunk_ids": 0,
+  "empty_chunks": 0,
+  "missing_embeddings": 0,
+  "missing_metadata": 0,
+  "pages_without_citations": 0
+}

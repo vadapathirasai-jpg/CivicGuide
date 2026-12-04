@@ -1,0 +1,114 @@
+{
+  "documents": [
+    {
+      "document_name": "TNCDBR_2019.pdf",
+      "local_path": "backend/data/raw/01_TAMIL_NADU/TNCDBR/TNCDBR_2019.pdf",
+      "file_size_bytes": 2107070,
+      "page_count": 252,
+      "text_extractable": true,
+      "scanned_pages": [
+        1,
+        3
+      ],
+      "low_text_pages": [
+        1,
+        2,
+        3
+      ],
+      "extraction_quality": "PARTIAL",
+      "estimated_text_characters": 7285,
+      "contains_tables": true,
+      "contains_forms": false,
+      "contains_schedules": false,
+      "contains_annexures": true,
+      "has_repeating_headers": true,
+      "has_repeating_footers": true,
+      "has_page_numbers": true,
+      "structure_detected": [
+        "Rules",
+        "Annexures",
+        "Tables"
+      ],
+      "notes": "Most text is extractable but some pages have problematic formatting or images."
+    },
+    {
+      "document_name": "Tamil_Nadu_Town_and_Country_Planning_Act_1971.pdf",
+      "local_path": "backend/data/raw/01_TAMIL_NADU/LAWS/Tamil_Nadu_Town_and_Country_Planning_Act_1971.pdf",
+      "file_size_bytes": 224034,
+      "page_count": 87,
+      "text_extractable": true,
+      "scanned_pages": [],
+      "low_text_pages": [],
+      "extraction_quality": "GOOD",
+      "estimated_text_characters": 15919,
+      "contains_tables": true,
+      "contains_forms": false,
+      "contains_schedules": true,
+      "contains_annexures": false,
+      "has_repeating_headers": false,
+      "has_repeating_footers": false,
+      "has_page_numbers": true,
+      "structure_detected": [
+        "Chapters",
+        "Parts",
+        "Sections",
+        "Rules",
+        "Schedules"
+      ],
+      "notes": "Selectable text is extracted correctly with sufficient volume per page."
+    },
+    {
+      "document_name": "Tamil_Nadu_Urban_Local_Bodies_Act_1998.pdf",
+      "local_path": "backend/data/raw/01_TAMIL_NADU/LAWS/Tamil_Nadu_Urban_Local_Bodies_Act_1998.pdf",
+      "file_size_bytes": 1246187,
+      "page_count": 140,
+      "text_extractable": true,
+      "scanned_pages": [],
+      "low_text_pages": [],
+      "extraction_quality": "GOOD",
+      "estimated_text_characters": 14933,
+      "contains_tables": true,
+      "contains_forms": true,
+      "contains_schedules": false,
+      "contains_annexures": false,
+      "has_repeating_headers": true,
+      "has_repeating_footers": true,
+      "has_page_numbers": false,
+      "structure_detected": [
+        "Chapters",
+        "Parts",
+        "Sections",
+        "Forms"
+      ],
+      "notes": "Selectable text is extracted correctly with sufficient volume per page."
+    },
+    {
+      "document_name": "Tamil_Nadu_Urban_Local_Bodies_Rules_2023.pdf",
+      "local_path": "backend/data/raw/01_TAMIL_NADU/LAWS/Tamil_Nadu_Urban_Local_Bodies_Rules_2023.pdf",
+      "file_size_bytes": 3402936,
+      "page_count": 392,
+      "text_extractable": true,
+      "scanned_pages": [],
+      "low_text_pages": [],
+      "extraction_quality": "GOOD",
+      "estimated_text_characters": 15513,
+      "contains_tables": true,
+      "contains_forms": true,
+      "contains_schedules": true,
+      "contains_annexures": false,
+      "has_repeating_headers": false,
+      "has_repeating_footers": false,
+      "has_page_numbers": true,
+      "structure_detected": [
+        "Chapters",
+        "Parts",
+        "Sections",
+        "Rules",
+        "Schedules",
+        "Tables",
+        "Forms"
+      ],
+      "notes": "Selectable text is extracted correctly with sufficient volume per page."
+    }
+  ]
+}

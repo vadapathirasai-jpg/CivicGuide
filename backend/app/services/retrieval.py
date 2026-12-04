@@ -4,13 +4,13 @@ from sentence_transformers import SentenceTransformer
 from qdrant_client import QdrantClient
 from dotenv import load_dotenv
 
-load_dotenv(dotenv_path=os.path.join(os.path.dirname(__file__), "../../../.env"))
+load_dotenv()  # searches .env upward from cwd automatically
 
 _embedding_model = None
 _qdrant_client = None
 
 COLLECTION_NAME = "kovai_civicguide"
-QDRANT_LOCAL_PATH = os.path.join(os.path.dirname(__file__), "../../../data/qdrant_local")
+QDRANT_LOCAL_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../data/qdrant_local"))
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
@@ -38,15 +38,16 @@ def retrieve_chunks(query: str, top_k: int = 5) -> List[Dict[str, Any]]:
     query_vector = model.encode(query, convert_to_numpy=True).tolist()
 
     client = get_qdrant_client()
-    results = client.search(
+    response = client.query_points(
         collection_name=COLLECTION_NAME,
-        query_vector=query_vector,
+        query=query_vector,
         limit=top_k,
         with_payload=True,
+        with_vectors=False,
     )
 
     chunks = []
-    for hit in results:
+    for hit in response.points:
         payload = hit.payload or {}
         chunks.append({
             "chunk_id": payload.get("chunk_id", str(hit.id)),
